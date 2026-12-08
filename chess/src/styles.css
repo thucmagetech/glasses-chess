@@ -1,0 +1,196 @@
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: var(--uit-color-background-window);
+}
+
+body {
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.action-page-shell {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  block-size: 100%;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+
+.action-dock {
+  min-inline-size: 0;
+  padding-block-end: var(--uit-spacing-xsmall);
+}
+
+.content-inset {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--uit-spacing-large) + var(--uit-spacing-xsmall));
+  min-inline-size: 0;
+  padding: var(--uit-spacing-large);
+}
+
+/* ---------- join ---------- */
+.join-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  block-size: 100%;
+  min-inline-size: 0;
+  padding: var(--uit-spacing-large);
+}
+
+/* ---------- game ---------- */
+.game-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--uit-spacing-medium);
+  min-block-size: 0;
+  min-inline-size: 0;
+  padding-block-start: calc(var(--uit-spacing-large) * 3);
+  padding-inline: var(--uit-spacing-large);
+  padding-block-end: var(--uit-spacing-small);
+}
+
+.board-wrap {
+  block-size: 100%;
+  min-block-size: 0;
+  aspect-ratio: 1;
+  max-inline-size: 100%;
+}
+
+.game-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--uit-spacing-small);
+  min-inline-size: 0;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: var(--uit-corner-radius-xsmall);
+  overflow: hidden;
+  outline: none;
+  cursor: pointer;
+}
+
+.sq {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.sq-light {
+  background: color-mix(in srgb, var(--uit-color-text-primary) 22%, transparent);
+}
+
+.sq-dark {
+  background: color-mix(in srgb, var(--uit-color-text-primary) 7%, transparent);
+}
+
+.sq-last {
+  background: color-mix(in srgb, var(--uit-color-text-accent) 28%, transparent);
+}
+
+.sq-selected {
+  background: color-mix(in srgb, var(--uit-color-text-accent) 55%, transparent);
+}
+
+.sq-check {
+  background: color-mix(in srgb, var(--uit-color-text-accent) 75%, transparent);
+}
+
+.sq-target::after {
+  content: '';
+  position: absolute;
+  inset: 36%;
+  border-radius: var(--uit-corner-radius-xlarge);
+  background: var(--uit-color-text-accent);
+}
+
+.sq-capture::after {
+  content: '';
+  position: absolute;
+  inset: 4%;
+  border-radius: var(--uit-corner-radius-xlarge);
+  border: var(--uit-spacing-2xs) solid var(--uit-color-text-accent);
+}
+
+/* Cursor only shows while the board owns focus (D-pad), not for mouse play. */
+.board:focus-visible .sq-cursor,
+.board:focus .sq-cursor {
+  box-shadow: inset 0 0 0 var(--uit-spacing-2xs) var(--uit-color-text-primary);
+}
+
+.piece {
+  inline-size: 90%;
+  block-size: 90%;
+  pointer-events: none;
+}
+
+.piece-w path {
+  fill: var(--uit-color-text-primary);
+}
+
+.piece-b path {
+  fill: none;
+  stroke: var(--uit-color-text-accent);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+/* ---------- join keypad ---------- */
+.join-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--uit-spacing-small);
+  block-size: 100%;
+  min-inline-size: 0;
+  padding-block-start: calc(var(--uit-spacing-large) * 3);
+  padding-block-end: var(--uit-spacing-xsmall);
+}
+
+.code-slots {
+  display: flex;
+  justify-content: center;
+  gap: var(--uit-spacing-small);
+}
+
+.code-slot {
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--uit-spacing-large) * 2);
+  block-size: calc(var(--uit-spacing-large) * 2);
+  border-block-end: var(--uit-spacing-2xs) solid var(--uit-color-border-primary);
+}
+
+.code-slot-next {
+  border-block-end-color: var(--uit-color-text-accent);
+}
+
+.keypad {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--uit-spacing-xsmall);
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+
